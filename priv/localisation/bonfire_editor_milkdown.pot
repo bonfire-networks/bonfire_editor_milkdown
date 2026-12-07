@@ -1,0 +1,14 @@
+#: lib/web/components/composer/milkdown.sface:16
+#, elixir-autogen, elixir-format
+msgid "Content"
+msgstr ""
+
+#: lib/web/components/composer/milkdown.sface:8
+#, elixir-autogen, elixir-format
+msgid "Replace your draft with this reply? The draft will be discarded."
+msgstr ""
+
+#: lib/web/components/composer/milkdown.sface:30
+#, elixir-autogen, elixir-format
+msgid "What’s on your mind?"
+msgstr ""
