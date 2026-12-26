@@ -22,8 +22,8 @@ export function createContentSyncPlugin(hook, hiddenInput) {
         hiddenInput.value = markdown;
         if (!notify) return markdown;
         const empty = !markdown.trim();
-        // enable Post at once, but not mid-submit: LiveView has disabled it there
-        if (!empty && !form?.classList.contains('phx-submit-loading')) form?.querySelector('#submit_btn')?.removeAttribute('disabled');
+        // enable Post at once, but not mid-submit (LiveView has disabled it there), nor while the person has yet to choose who can see the post
+        if (!empty && !form?.classList.contains('phx-submit-loading')) form?.querySelector('#submit_btn:not([data-audience-not-chosen])')?.removeAttribute('disabled');
         if (lastNotified !== markdown) {
           const flipped = empty !== !lastNotified.trim(); // text appeared or was cleared: the server hears now
           lastNotified = markdown;

@@ -136,6 +136,25 @@ test('literal URL punctuation survives serialization without becoming Markdown f
   }
 });
 
+test('typing turns Post on, except while the audience is not chosen', async () => {
+  await openEditor();
+  const disabledAfterTyping = await page.evaluate(() => {
+    const button = document.querySelector('#submit');
+    button.id = 'submit_btn';
+    const type = () => {
+      button.disabled = true;
+      const view = editorTest.view();
+      view.dispatch(view.state.tr.insertText('a'));
+      view.dom.dispatchEvent(new Event('blur'));
+      return button.disabled;
+    };
+    const chosen = type();
+    button.dataset.audienceNotChosen = '';
+    return { chosen, notChosen: type() };
+  });
+  assert.deepEqual(disabledAfterTyping, { chosen: false, notChosen: true });
+});
+
 test('root updates and reconnect do not replace newer typing', async () => {
   await openEditor();
   const result = await page.evaluate(() => {
