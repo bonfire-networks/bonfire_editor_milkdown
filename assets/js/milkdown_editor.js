@@ -21,8 +21,6 @@ import { createMentionsPlugin } from './mentions.js';
 import { createContentSyncPlugin, notifyServer } from './content_sync.js';
 import { createLinkConversionPlugin } from './links.js';
 import { serializeSocialText } from './submit_markdown.js';
-// The main bundle also registers this element. createElement uses the registered class regardless of which bundle loaded first.
-import 'emoji-picker-element';
 
 function createPlaceholder(container) {
   return $prose(() => new Plugin({
@@ -42,88 +40,6 @@ function createPlaceholder(container) {
 
 function getComposerRoot(hookInstance) {
   return hookInstance?.el?.closest('form') || hookInstance?.el || document;
-}
-
-function initEmojiPicker(editor, hookInstance) {
-  const pickerContainer = getComposerRoot(hookInstance).querySelector('#emoji-picker-in-composer');
-
-  if (!pickerContainer) {
-    return;
-  }
-
-  if (hookInstance?._currentPicker) {
-    return;
-  }
-
-  try {
-    let customEmoji = [];
-    try {
-      const emojisData = pickerContainer.getAttribute('data-emojis');
-      if (emojisData && emojisData !== '[]') {
-        customEmoji = JSON.parse(emojisData);
-      }
-    } catch (e) {
-      console.error('Failed to parse custom emojis:', e);
-    }
-
-    const picker = document.createElement('emoji-picker');
-    picker.customEmoji = customEmoji;
-
-    if (hookInstance) {
-      hookInstance._currentPicker = picker;
-    }
-
-    pickerContainer.appendChild(picker);
-
-    picker.addEventListener('emoji-click', event => {
-      const { unicode, emoji } = event.detail;
-
-      editor.action((ctx) => {
-        const view = ctx.get(editorViewCtx);
-
-        const text = !unicode && emoji?.shortcodes?.[0]
-          ? emoji.shortcodes[0]
-          : unicode || '';
-
-        if (!text) {
-          console.warn('No valid emoji text to insert');
-          return;
-        }
-
-        try {
-          view.dispatch(view.state.tr.insertText(text + " "));
-          view.focus();
-        } catch (error) {
-          console.error('Failed to insert emoji:', error);
-        }
-      });
-    });
-
-  } catch (error) {
-    console.error('Error initializing emoji picker:', error);
-  }
-}
-
-function setupLazyEmojiPicker(editor, hookInstance) {
-  const emojiButton = getComposerRoot(hookInstance).querySelector('.emoji-button');
-
-  if (!emojiButton) {
-    return;
-  }
-
-  const handleEmojiButtonClick = () => {
-    if (!hookInstance?._currentPicker) {
-      initEmojiPicker(editor, hookInstance);
-    }
-  };
-
-  emojiButton.addEventListener('click', handleEmojiButtonClick);
-
-  if (hookInstance) {
-    hookInstance._emojiButton = emojiButton;
-    hookInstance._emojiButtonHandler = handleEmojiButtonClick;
-  }
-
 }
 
 async function initEditor(hook, hiddenInput, container) {
@@ -218,7 +134,6 @@ async function initEditor(hook, hiddenInput, container) {
     return;
   }
   hook.editor = editor;
-  setupLazyEmojiPicker(editor, hook);
 }
 
 // A restored draft continues after a fresh space (the Markdown parse drops a trailing one), with the caret at the end
@@ -507,13 +422,6 @@ export function reconnect(hook) {
 }
 
 export async function destroy(hook) {
-  if (hook._emojiButton) {
-    hook._emojiButton.removeEventListener('click', hook._emojiButtonHandler);
-    hook._emojiButton = null;
-    hook._emojiButtonHandler = null;
-  }
-  hook._currentPicker?.remove();
-  hook._currentPicker = null;
   if (hook._guardReplyOverDraft) document.removeEventListener('click', hook._guardReplyOverDraft, true);
   if (hook._keepFocus) document.removeEventListener('mousedown', hook._keepFocus, true);
   clearTimeout(hook._focusReplyTimer);

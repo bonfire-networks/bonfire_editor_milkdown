@@ -1261,3 +1261,38 @@ test('control: inserting without markdown keeps the text literal', async () => {
   });
   assert.equal(markdown, '!\\[]\\(upload:7)\n');
 });
+
+test('an emoji goes to the title or summary while it was the field last written in; uploads still go to the text', async () => {
+  await openEditor();
+  const result = await page.evaluate(() => {
+    document.body.insertAdjacentHTML('beforeend', '<input id="title" data-insert-text-at-cursor><textarea id="summary" data-insert-text-at-cursor></textarea><textarea id="description" data-insert-at-cursor></textarea>');
+    const [title, summary, description] = ['title', 'summary', 'description'].map(id => document.getElementById(id));
+    const insert = detail => document.body.dispatchEvent(new CustomEvent('bonfire:insert_at_cursor', { detail, bubbles: true }));
+    const values = () => [title.value, summary.value, description.value];
+    const steps = [];
+    description.focus();
+    title.focus();
+    insert({ text: '🎉 ' });
+    steps.push(values());
+    summary.focus();
+    insert({ text: '🌿 ' });
+    steps.push(values());
+    insert({ text: '![](upload:1)', markdown: true });
+    steps.push(values());
+    // the upload moved to the description
+    insert({ text: '🌱 ' });
+    steps.push(values());
+    title.focus();
+    title.hidden = true;
+    insert({ text: '🌳 ' });
+    steps.push(values());
+    return steps;
+  });
+  assert.deepEqual(result, [
+    ['🎉 ', '', ''],
+    ['🎉 ', '🌿 ', ''],
+    ['🎉 ', '🌿 ', '![](upload:1)'],
+    ['🎉 ', '🌿 ', '![](upload:1)🌱 '],
+    ['🎉 ', '🌿 ', '![](upload:1)🌱 🌳 '],
+  ]);
+});

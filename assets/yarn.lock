@@ -843,7 +843,6 @@ __metadata:
     "@milkdown/theme-nord": "npm:7.21.1"
     "@milkdown/transformer": "npm:7.21.1"
     "@milkdown/utils": "npm:7.21.1"
-    emoji-picker-element: "npm:^1.21.0"
     esbuild: "npm:^0.19.9"
     gemoji: "npm:8.1.0"
     playwright: "npm:1.62.1"
@@ -940,13 +939,6 @@ __metadata:
     "@types/trusted-types":
       optional: true
   checksum: 10c0/097c14a21a3f6cb95beded9ecd255f7c3512c42767b048390c747b0fe35736f6a71e02320fc50a9ac2be645834b463e4760915d595d502a56452daf339d0ea9c
-  languageName: node
-  linkType: hard
-
-"emoji-picker-element@npm:^1.21.0":
-  version: 1.29.1
-  resolution: "emoji-picker-element@npm:1.29.1"
-  checksum: 10c0/a00a542b9bca5bfd79b08382f65fc2191217326df73c65f75286f1b27042ff33b0f8c2fd23a97e164037ca5b42ce852181f43e8152a4e9bc69ad6f5dcdc74df1
   languageName: node
   linkType: hard
 

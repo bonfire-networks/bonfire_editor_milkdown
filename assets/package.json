@@ -22,7 +22,6 @@
 		"@milkdown/theme-nord": "7.21.1",
 		"@milkdown/transformer": "7.21.1",
 		"@milkdown/utils": "7.21.1",
-		"emoji-picker-element": "^1.21.0",
 		"gemoji": "8.1.0"
 	},
 	"devDependencies": {
