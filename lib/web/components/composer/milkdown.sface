@@ -1,7 +1,9 @@
+{!-- an article is written with the paragraph spacing it's published with, rather than the compact post spacing set on the editor. The type is a `data-` attribute because, with `phx-update="ignore"`, only those follow the server when it's switched --}
 <div
   phx-update="ignore"
   data-rendered={@showing_within}
-  class="h-full flex-1 grow min-h-0 overflow-y-auto overscroll-contain"
+  data-object-type={e(@smart_input_opts, :create_object_type, nil) in [:article, "article"] and "article"}
+  class="h-full flex-1 grow min-h-0 overflow-y-auto overscroll-contain data-[object-type=article]:[&_.milkdown-editor_p:not(li_p)]:!my-[1.25em] data-[object-type=article]:[&_.milkdown-editor>p:first-child]:!mt-0"
   :hook
   data-editor-bundle={Bonfire.Common.URIs.versioned_static_path("/assets/milkdown_editor.js")}
   data-suggestion={e(@smart_input_opts, :text_suggestion, nil) || e(@smart_input_opts, :text, nil)}

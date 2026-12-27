@@ -74,7 +74,7 @@ async function initEditor(hook, hiddenInput, container) {
         ...previous,
         attributes: {
           // prose-p:!my-1: the post body's paragraph spacing
-          class: 'milkdown-editor relative mx-auto focus:outline-hidden h-full p-2 prose prose-bonfire break-normal max-w-none text-base-content prose-hr:!my-2 prose-br:hidden prose-p:!my-1',
+          class: 'milkdown-editor relative mx-auto focus:outline-hidden h-full p-2 prose prose-bonfire break-normal max-w-none text-base-content prose-hr:!my-2 prose-p:!my-1',
           // ProseMirror reads typed text back from the DOM, so a collapsed trailing space (e.g. after a reply mention) is lost on the next keystroke
           style: 'white-space: pre-wrap; white-space: break-spaces',
           spellcheck: 'false',
